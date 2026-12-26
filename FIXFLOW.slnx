@@ -1,5 +1,9 @@
 <Solution>
   <Folder Name="/src/">
-    <Project Path="src/FIXFLOW/FIXFLOW.csproj" />
+    <Project Path="src/FIXFLOW.Api/FIXFLOW.Api.csproj" />
+    <Project Path="src/FIXFLOW.BLL/FIXFLOW.BLL.csproj" />
+    <Project Path="src/FIXFLOW.Common/FIXFLOW.Common.csproj" />
+    <Project Path="src/FIXFLOW.DAL/FIXFLOW.DAL.csproj" />
+    <Project Path="src/FIXFLOW.Web/FIXFLOW.Web.csproj" />
   </Folder>
 </Solution>

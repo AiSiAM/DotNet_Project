@@ -1,8 +1,8 @@
 ﻿using System.ComponentModel.DataAnnotations;
-
+using FIXFLOW.Common.ValidationAttributes;
 namespace FIXFLOW.DAL.Entities;
 
-public class TicketAssignment : IValidatableObject
+public class TicketAssignment 
 {
     public int AssignmentId { get; set; }
 
@@ -15,6 +15,7 @@ public class TicketAssignment : IValidatableObject
 
     public DateTime AssignedAt { get; set; } = DateTime.UtcNow;
 
+    [DateNotEarlierThan(nameof(AssignedAt),ErrorMessage = "UnassignedAt cannot be earlier than AssignedAt.")]
     public DateTime? UnassignedAt { get; set; }
 
     [MaxLength(1000)]
@@ -27,14 +28,5 @@ public class TicketAssignment : IValidatableObject
 
     public AppUser AssignedByUser { get; set; } = null!;
 
-    // Manual validation
-    public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
-    {
-        if (UnassignedAt.HasValue && UnassignedAt.Value < AssignedAt)
-        {
-            yield return new ValidationResult(
-                "UnassignedAt cannot be earlier than AssignedAt.",
-                new[] { nameof(UnassignedAt) });
-        }
-    }
+    
 }

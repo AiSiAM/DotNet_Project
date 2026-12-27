@@ -1,10 +1,10 @@
 ﻿using FIXFLOW.Common.Enums;
 using System.ComponentModel.DataAnnotations;
 using System.Net.Sockets;
-
+using FIXFLOW.Common.ValidationAttributes;
 namespace FIXFLOW.DAL.Entities;
 
-public class Asset : IValidatableObject
+public class Asset
 {
     public int AssetId { get; set; }
 
@@ -27,8 +27,8 @@ public class Asset : IValidatableObject
 
     public DateTime? PurchaseDate { get; set; }
 
+    [DateNotEarlierThan(nameof(PurchaseDate),ErrorMessage = "Warranty expiry cannot be earlier than purchase date.")]
     public DateTime? WarrantyExpiryDate { get; set; }
-
     public int? LocationId { get; set; }
 
     public AssetCondition Condition { get; set; }
@@ -45,22 +45,9 @@ public class Asset : IValidatableObject
 
     public Location? Location { get; set; }
 
-    public ICollection<Ticket> Tickets { get; set; }
-        = new List<Ticket>();
+    public ICollection<Ticket> Tickets { get; set; }= new List<Ticket>();
 
-    public ICollection<AssetMaintenanceRecord> MaintenanceRecords { get; set; }
-        = new List<AssetMaintenanceRecord>();
+    public ICollection<AssetMaintenanceRecord> MaintenanceRecords { get; set; }= new List<AssetMaintenanceRecord>();
 
-    // Manual validation
-    public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
-    {
-        if (PurchaseDate.HasValue &&
-            WarrantyExpiryDate.HasValue &&
-            WarrantyExpiryDate.Value.Date < PurchaseDate.Value.Date)
-        {
-            yield return new ValidationResult(
-                "Warranty expiry date cannot be earlier than purchase date.",
-                new[] { nameof(WarrantyExpiryDate) });
-        }
-    }
+    
 }

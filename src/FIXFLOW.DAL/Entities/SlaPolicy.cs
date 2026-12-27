@@ -1,10 +1,10 @@
 ﻿using FIXFLOW.Common.Enums;
 using System.ComponentModel.DataAnnotations;
 using System.Net.Sockets;
-
+using FIXFLOW.Common.ValidationAttributes;
 namespace FIXFLOW.DAL.Entities;
 
-public class SlaPolicy : IValidatableObject
+public class SlaPolicy 
 {
     public int SlaPolicyId { get; set; }
 
@@ -23,20 +23,11 @@ public class SlaPolicy : IValidatableObject
 
     public DateTime EffectiveFrom { get; set; } = DateTime.UtcNow;
 
+    [DateNotEarlierThan(nameof(EffectiveFrom),ErrorMessage = "EffectiveTo cannot be earlier than EffectiveFrom.")]
     public DateTime? EffectiveTo { get; set; }
 
     // Navigation
-    public ICollection<Ticket> Tickets { get; set; }
-        = new List<Ticket>();
+    public ICollection<Ticket> Tickets { get; set; } = new List<Ticket>();
 
-    // Manual validation
-    public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
-    {
-        if (EffectiveTo.HasValue && EffectiveTo.Value < EffectiveFrom)
-        {
-            yield return new ValidationResult(
-                "EffectiveTo cannot be earlier than EffectiveFrom.",
-                new[] { nameof(EffectiveTo) });
-        }
-    }
+    
 }

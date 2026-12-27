@@ -1,9 +1,9 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using FIXFLOW.Common.Enums;
-
+using FIXFLOW.Common.ValidationAttributes;
 namespace FIXFLOW.DAL.Entities;
 
-public class AssetMaintenanceRecord : IValidatableObject
+public class AssetMaintenanceRecord 
 {
     public int MaintenanceRecordId { get; set; }
 
@@ -22,6 +22,7 @@ public class AssetMaintenanceRecord : IValidatableObject
 
     public MaintenanceOutcome Outcome { get; set; }
 
+    [Range(typeof(decimal),"0","79228162514264337593543950335")]
     public decimal? Cost { get; set; }
 
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
@@ -33,14 +34,5 @@ public class AssetMaintenanceRecord : IValidatableObject
 
     public Technician? PerformedByTechnician { get; set; }
 
-    // Manual validation
-    public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
-    {
-        if (Cost.HasValue && Cost.Value < 0)
-        {
-            yield return new ValidationResult(
-                "Maintenance cost cannot be negative.",
-                new[] { nameof(Cost) });
-        }
-    }
+    
 }

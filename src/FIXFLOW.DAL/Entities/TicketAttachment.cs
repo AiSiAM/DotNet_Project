@@ -1,8 +1,8 @@
 ﻿using System.ComponentModel.DataAnnotations;
-
+using FIXFLOW.Common.ValidationAttributes;
 namespace FIXFLOW.DAL.Entities;
 
-public class TicketAttachment : IValidatableObject
+public class TicketAttachment 
 {
     public int AttachmentId { get; set; }
 
@@ -23,6 +23,7 @@ public class TicketAttachment : IValidatableObject
     [Required, MaxLength(150)]
     public string ContentType { get; set; } = string.Empty;
 
+    [Range(typeof(long), "1", "9223372036854775807")]
     public long FileSizeBytes { get; set; }
 
     public DateTime UploadedAt { get; set; } = DateTime.UtcNow;
@@ -32,14 +33,5 @@ public class TicketAttachment : IValidatableObject
 
     public AppUser UploadedByUser { get; set; } = null!;
 
-    // Manual validation
-    public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
-    {
-        if (FileSizeBytes <= 0)
-        {
-            yield return new ValidationResult(
-                "File size must be greater than zero.",
-                new[] { nameof(FileSizeBytes) });
-        }
-    }
+   
 }

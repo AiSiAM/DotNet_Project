@@ -1,9 +1,9 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using FIXFLOW.Common.Enums;
-
+using FIXFLOW.Common.ValidationAttributes;
 namespace FIXFLOW.DAL.Entities;
 
-public class Ticket : IValidatableObject
+public class Ticket 
 {
     public int TicketId { get; set; }
 
@@ -31,12 +31,14 @@ public class Ticket : IValidatableObject
 
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
+    [DateNotEarlierThan(nameof(CreatedAt))]
     public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
 
     public DateTime? FirstRespondedAt { get; set; }
 
     public DateTime FirstResponseDueAt { get; set; }
 
+    [DateNotEarlierThan(nameof(FirstResponseDueAt),ErrorMessage = "Resolution deadline cannot be earlier than first response deadline.")]
     public DateTime ResolutionDueAt { get; set; }
 
     public DateTime? ResolvedAt { get; set; }
@@ -54,36 +56,15 @@ public class Ticket : IValidatableObject
 
     public SlaPolicy SlaPolicy { get; set; } = null!;
 
-    public ICollection<TicketAssignment> Assignments { get; set; }
-        = new List<TicketAssignment>();
+    public ICollection<TicketAssignment> Assignments { get; set; }= new List<TicketAssignment>();
 
-    public ICollection<TicketComment> Comments { get; set; }
-        = new List<TicketComment>();
+    public ICollection<TicketComment> Comments { get; set; }= new List<TicketComment>();
 
-    public ICollection<TicketAttachment> Attachments { get; set; }
-        = new List<TicketAttachment>();
+    public ICollection<TicketAttachment> Attachments { get; set; }= new List<TicketAttachment>();
 
-    public ICollection<TicketStatusHistory> StatusHistory { get; set; }
-        = new List<TicketStatusHistory>();
+    public ICollection<TicketStatusHistory> StatusHistory { get; set; }= new List<TicketStatusHistory>();
 
-    public ICollection<AssetMaintenanceRecord> MaintenanceRecords { get; set; }
-        = new List<AssetMaintenanceRecord>();
+    public ICollection<AssetMaintenanceRecord> MaintenanceRecords { get; set; }= new List<AssetMaintenanceRecord>();
 
-    // Manual validation
-    public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
-    {
-        if (FirstResponseDueAt > ResolutionDueAt)
-        {
-            yield return new ValidationResult(
-                "First response deadline cannot be later than resolution deadline.",
-                new[] { nameof(FirstResponseDueAt), nameof(ResolutionDueAt) });
-        }
-
-        if (UpdatedAt < CreatedAt)
-        {
-            yield return new ValidationResult(
-                "UpdatedAt cannot be earlier than CreatedAt.",
-                new[] { nameof(UpdatedAt) });
-        }
-    }
+  
 }

@@ -1,10 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿namespace FIXFLOW.Common.Enums;
 
-namespace FIXFLOW.Common.Enums
+public enum AssetCondition
 {
-    internal class AssetCondition
-    {
-    }
+    Good,
+    NeedsRepair,
+    Damaged,
+    Retired
 }

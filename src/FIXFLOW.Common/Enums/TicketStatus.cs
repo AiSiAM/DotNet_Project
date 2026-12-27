@@ -1,10 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿namespace FIXFLOW.Common.Enums;
 
-namespace FIXFLOW.Common.Enums
+public enum TicketStatus
 {
-    internal class TicketStatus
-    {
-    }
+    Open,
+    Assigned,
+    InProgress,
+    WaitingForRequester,
+    Resolved,
+    Closed,
+    Reopened
 }
